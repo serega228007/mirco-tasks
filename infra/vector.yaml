@@ -1,0 +1,41 @@
+sources:
+  logs:
+    type: file
+    include: ["/logs/*.log"]
+    read_from: beginning
+    fingerprint:
+      strategy: device_and_inode
+  alerts:
+    type: http_server
+    address: "0.0.0.0:9091"
+    decoding:
+      codec: json
+  stats:
+    type: internal_metrics
+
+transforms:
+  gelf:
+    type: remap
+    inputs: [logs]
+    source: |
+      file = string!(.file)
+      name = replace(replace(file, "/logs/", ""), ".log", "")
+      .message = encode_json({"version":"1.1", "host":name, "short_message":.message})
+  notifications:
+    type: remap
+    inputs: [alerts]
+    source: |
+      .message = encode_json({"version":"1.1", "host":"notifications", "short_message":.event_definition_title, "_priority":.event.priority})
+
+sinks:
+  graylog:
+    type: socket
+    inputs: [gelf, notifications]
+    address: "10.77.4.3:1514"
+    mode: udp
+    encoding:
+      codec: text
+  prometheus:
+    type: prometheus_exporter
+    inputs: [stats]
+    address: "0.0.0.0:9598"

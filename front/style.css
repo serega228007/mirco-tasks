@@ -1,0 +1,21 @@
+:root { font: 17px/1.5 system-ui, sans-serif; color: #152840; background: #eff3f8; }
+main { max-width: 640px; margin: 8vh auto; padding: 28px; background: white; border-radius: 18px; }
+h1 { margin: 0 0 24px; font-size: 1.8rem; }
+input, button { box-sizing: border-box; padding: 10px 14px; border-radius: 8px; font: inherit; }
+input { border: 1px solid #aebaca; min-width: 0; width: 100%; }
+button { border: 0; color: #174783; background: #e9f1fb; cursor: pointer; }
+button:hover { filter: brightness(.93); }
+form button { color: white; background: #165cb2; }
+#login { max-width: 340px; }
+label { display: block; margin-bottom: 16px; }
+#login input { margin-top: 5px; }
+header, #create:not([hidden]), li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#account, li span, #create input { flex: 1 1 180px; overflow-wrap: anywhere; }
+#create { margin-top: 22px; }
+ul { padding: 0; }
+li { padding: 14px 0; border-bottom: 1px solid #e3e9ee; }
+li button { font-size: .88rem; }
+.done { color: #57697c; text-decoration: line-through; }
+.remove { color: #9c2a22; background: #fdefee; }
+#status { color: #495c75; margin-bottom: 0; }
+#status:empty { display: none; }
