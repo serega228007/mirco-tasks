@@ -14,7 +14,6 @@ def complete(channel, method, properties, body):
     task_id = int(body)
     with psycopg.connect() as db:
         db.execute("UPDATE tasks SET done = true WHERE id = %s AND NOT done", (task_id,))
-    # Подтверждение после коммита. Повторная доставка безопасна.
     invalidate_tasks()
     channel.basic_ack(method.delivery_tag)
     processed.inc()

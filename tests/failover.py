@@ -1,4 +1,3 @@
-"""Испытания только на локальном учебном стенде. На время теста остановить работу через браузер."""
 import json
 import os
 from pathlib import Path
@@ -100,7 +99,6 @@ def database():
     run("podman", "kill", "--signal", "KILL", "tasks-db")
     assert run("podman", "inspect", "-f", "{{.State.Running}}", "tasks-db") == "false"
     run("podman", "exec", "-u", "postgres", "tasks-standby", "pg_ctl", "promote", "-w")
-    # При следующем up повышенный том станет основным, прежний останется в архиве.
     (state / "primary").write_text(standby)
     assert sql("tasks-standby", "SELECT pg_is_in_recovery()") == "f"
     assert task in check("GET", path, 200)

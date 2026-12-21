@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Запуск от root после минуты без обращений к странице.
 set -eu
 request() {
     local expected=$1 ip=$2
@@ -11,7 +10,6 @@ request() {
     [[ $code == "$expected" ]]
 }
 
-# Из контейнера запрос имеет адрес 127.0.0.1, отсутствующий в ACL.
 code=$(podman exec tasks-front curl -ks -o /dev/null -w '%{http_code}' \
     -H 'X-Forwarded-For: 10.77.1.1' https://127.0.0.1:8443/hello)
 echo "ACL -> $code"

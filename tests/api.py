@@ -1,4 +1,3 @@
-"""Проверка API через внутренний HAProxy. Запуск из WSL от root."""
 import base64
 import json
 import secrets

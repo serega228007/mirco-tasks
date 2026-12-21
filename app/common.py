@@ -10,7 +10,6 @@ cache = Redis(host="tasks-cache", password=os.environ["CACHE_PASSWORD"],
 
 def invalidate_tasks():
     try:
-        # DEL отсутствующего ключа не прерывает параллельный WATCH при первом чтении.
         cache.set("tasks", "", ex=15)
     except RedisError:
         logging.warning("Не удалось сбросить кэш, записи истекут по TTL")

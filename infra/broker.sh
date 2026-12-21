@@ -1,4 +1,3 @@
-# Один Erlang cookie для межузловых соединений. Сохраняется в именованных томах.
 for i in 1 2 3; do
     name="tasks-mq$i"
     podman volume exists "$name" || podman volume create "$name"

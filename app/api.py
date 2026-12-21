@@ -77,7 +77,6 @@ def unavailable(error):
 def list_tasks():
     sql = "SELECT id, title, done FROM tasks ORDER BY id"
     try:
-        # Если при чтении из БД список изменился, WATCH отменит запись устаревшего кэша.
         with cache.pipeline() as pipe:
             pipe.watch("tasks")
             saved = pipe.get("tasks")
