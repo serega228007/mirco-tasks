@@ -1,4 +1,3 @@
-"""Сверка работающих сервисов с метриками и источниками журналов."""
 import json
 import subprocess
 from urllib.request import Request, urlopen

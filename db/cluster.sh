@@ -1,4 +1,3 @@
-# Выполняется из run.sh
 primary=tasks-db
 standby=tasks-standby
 if [[ -f $state/primary ]]; then

@@ -1,4 +1,3 @@
-"""Настройка локального входа журналов и двух уведомлений Graylog."""
 import base64
 import json
 import os

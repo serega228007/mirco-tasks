@@ -1,4 +1,3 @@
-// Последние 10 пропущенных запросов каждого IP за скользящие 60 секунд.
 function blocked(r) {
     const now = Date.now();
     const ip = r.remoteAddress;

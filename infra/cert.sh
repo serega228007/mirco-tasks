@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Локальная CA и список отзыва для учебного стенда.
 set -eu
 cd /var/lib/tasks-exam
 mkdir -p ca tls
